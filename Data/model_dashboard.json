@@ -1,0 +1,6 @@
+{
+  "model_dashboard": "RF GS + class_weight (F1 weighted)",
+  "file_model": "rf_cw_f1w.joblib",
+  "f1w_rata_rata_lima_seed": 0.731750521088107,
+  "f1w_persistence": 0.7425545323145153
+}
