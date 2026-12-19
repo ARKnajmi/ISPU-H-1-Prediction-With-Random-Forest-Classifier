@@ -99,16 +99,13 @@ Urutan menjalankan: 01, 02, 03, 04, 05, 06a, 06b, 07, lalu 08.
 Disarankan Python 3.10 atau lebih baru.
 
 ```bash
-git clone [<URL-REPOSITORI>](https://github.com/ARKnajmi/ISPU-H-1-Prediction-With-Random-Forest-Classifie)
-cd <NAMA-REPOSITORI>
+git clone https://github.com/ARKnajmi/ISPU-H-1-Prediction-With-Random-Forest-Classifier.git
+cd ISPU-H-1-Prediction-With-Random-Forest-Classifier
 python -m venv .venv
 # Windows: .venv\Scripts\activate
 # Linux/Mac: source .venv/bin/activate
 pip install -r Dashboard/requirements.txt
 ```
-
-> **[TANDAI: ISI]** Ganti `<URL-REPOSITORI>` dan `<NAMA-REPOSITORI>` setelah repositori dibuat.
-
 ---
 
 ## Dashboard
@@ -137,9 +134,10 @@ Tidak memiliki fitur prediksi manual. Terdiri dari tiga halaman:
 
 Halaman Beranda dan Evaluasi model membaca prediksi yang sudah tersimpan (seed 42). Berkas `.joblib` dipakai untuk feature importance.
 
-> **[TANDAI: TEMPEL GAMBAR]** Tangkapan layar halaman Beranda versi standar.
-> **[TANDAI: TEMPEL GAMBAR]** Tangkapan layar halaman Evaluasi model.
-> **[TANDAI: TEMPEL GAMBAR]** Gambar 3.5 "Arsitektur Alur Data ke Dashboard" (`Gambar_3.5_Arsitektur_Alur_Data_ke_Dashboard.png`). Gambar ini baru menggambarkan versi standar.
+> **<img width="1106" height="760" alt="Screenshot 2026-12-19 113455" src="https://github.com/user-attachments/assets/19401ef6-6e6d-4779-98fa-400a1141fa75" />
+** Tangkapan layar halaman Beranda versi standar.
+> **<img width="1107" height="882" alt="Screenshot 2026-12-19 114128" src="https://github.com/user-attachments/assets/06b95c1d-bf18-45b5-b183-c696450a0bb7" />
+** Tangkapan layar halaman Evaluasi model.
 
 ### Versi Plus (`appPlus.py`)
 
@@ -147,12 +145,12 @@ Berisi semua halaman versi standar, **ditambah satu halaman: Prediksi data baru*
 
 **Cara memakai halaman Prediksi data baru**
 
-1. Siapkan **tiga berkas ISPU per jam** dari satu stasiun untuk tiga hari berurutan (d-1, d-2, d-3). Berkas diunduh dari portal Satu Data Jakarta.
+1. Siapkan **tiga berkas ISPU per jam** dari satu stasiun untuk tiga hari berurutan (d-1, d-2, d-3). Berkas diunduh dari website berikut :[Jakarta Rendah Emisi](https://rendahemisi.jakarta.go.id/ispu).
 2. Nama berkas harus memuat kode stasiun (`DKI1` sampai `DKI5`) dan tanggal berformat `YYYY-MM-DD`, misalnya `ISPU-DKI1-BUNDARAN-HI-2026-12-16-....xls`. Stasiun dan tanggal dibaca dari nama berkas.
 3. Unggah ketiga berkas. Dashboard melakukan preprocessing sendiri, yaitu mengubah data per jam menjadi nilai harian, mengisi kekosongan kecil, lalu menyusun 24 fitur lag.
 4. Dashboard menampilkan kategori hari acuan, prediksi kategori hari berikutnya, probabilitas per kelas, perbandingan keluaran semua model termasuk persistence, serta tabel sub-indeks tiga hari terakhir (nilai yang kosong ditulis "tidak tercatat").
 
-**Pemeriksaan otomatis.** Dashboard menolak masukan dan menampilkan pesan galat bila:
+**Pemeriksaan otomatis.** Dashboard menolak masukan dan menampilkan pesan error bila:
 
 - stasiun pada salah satu berkas berbeda dari berkas lainnya,
 - tanggal ketiga berkas tidak benar-benar berurutan (d-1, d-2, d-3),
@@ -160,15 +158,17 @@ Berisi semua halaman versi standar, **ditambah satu halaman: Prediksi data baru*
 
 **Catatan.**
 
-- Cara mengubah data per jam menjadi nilai harian dapat dipilih (rata-rata, median, atau tertinggi). Bawaannya rata-rata, dan cara agregasi resmi portal belum diverifikasi. Hasil prediksi manual sebaiknya dianggap indikatif.
+- Data per-jam diubah mengikuti standar resmi Permen LHK Nomor 14 Tahun 2020, yaitu nilai ISPU harian ditetapkan dengan mengambil nilai ISPU tertinggi (parameter paling buruk) dari seluruh parameter pencemar udara pada hari tersebut (max).
 - Kategori sebenarnya untuk hari yang diprediksi ditampilkan sebagai "Belum diketahui".
 - Berkas `.xls` dari portal dibaca dengan `python-calamine`. Berkas `.csv` dan `.xlsx` juga didukung.
 - Versi Plus memuat model dari folder `Model/`: `rf_default.joblib`, `rf_gridsearch.joblib`, `rf_cw_f1w.joblib`, dan `rf_smote_f1w.joblib`.
 
-> **[TANDAI: TEMPEL GAMBAR]** Tangkapan layar halaman Prediksi data baru (tampilan unggah tiga berkas).
-> **[TANDAI: TEMPEL GAMBAR]** Tangkapan layar hasil prediksi manual (kategori prediksi, probabilitas, tabel perbandingan model).
-> **[TANDAI: TEMPEL GAMBAR]** Contoh pesan galat (misalnya stasiun berbeda atau tanggal tidak berurutan).
-> **[TANDAI: OPSIONAL]** Diagram alur data ke dashboard untuk versi Plus belum dibuat. Gambar 3.5 saat ini hanya menggambarkan versi standar.
+> **<img width="1122" height="621" alt="Screenshot 2026-12-19 114815" src="https://github.com/user-attachments/assets/52cdddee-4d82-4ad1-9a54-56a061103988" />
+** Tangkapan layar halaman Prediksi data baru (tampilan unggah berkas).
+> **<img width="1101" height="891" alt="Screenshot 2026-12-19 114913" src="https://github.com/user-attachments/assets/10e89093-8bf4-4c8e-bf4d-44f7a94d5480" />
+** Tangkapan layar hasil prediksi manual (kategori prediksi, probabilitas, tabel perbandingan model).
+> **<img width="1093" height="603" alt="Screenshot 2026-12-19 115108" src="https://github.com/user-attachments/assets/83cb1311-d808-4f1e-9bcb-0df8a7886fda" />
+** Contoh pesan error (misalnya stasiun berbeda atau tanggal tidak berurutan).
 
 ### Perbedaan Singkat
 
@@ -189,14 +189,17 @@ Berisi semua halaman versi standar, **ditambah satu halaman: Prediksi data baru*
 - SMOTENC hanya diuji dengan satu pengaturan, dan algoritma yang dibandingkan hanya Random Forest.
 - Dashboard bukan sistem prakiraan kualitas udara operasional.
 
-## Sitasi
+---
 
-> **[TANDAI: ISI]** Tulis format sitasi skripsi setelah judul final, tahun, dan tautan repositori institusi tersedia.
+## Lisensi dan Hak Cipta
 
-## Lisensi
+Copyright © 2026 **Ahmad Rafi Kannajmi**. All rights reserved.
 
-> **[TANDAI: PUTUSKAN]** Pilih lisensi (misalnya MIT untuk kode) atau tulis bahwa repositori ini untuk keperluan akademik. Data ISPU berasal dari portal Satu Data Jakarta, jadi cek ketentuan penggunaan datanya sebelum mengunggah berkas data.
+Repositori ini dibuat untuk keperluan tugas akhir/skripsi di Program Studi Informatika, Fakultas Teknik, Universitas Sultan Ageng Tirtayasa. Kode, notebook, dan dashboard dapat dijadikan referensi untuk keperluan pembelajaran atau penelitian dengan mencantumkan atribusi kepada penulis.
 
-## Kontak
+### Sumber Data dan Standar
+- Dataset ISPU harian (2021–2025): [Satu Data Jakarta](https://satudata.jakarta.go.id) (Pemerintah Provinsi DKI Jakarta).
+- Data ISPU per jam untuk prediksi manual (`appPlus.py`): [Jakarta Rendah Emisi](https://rendahemisi.jakarta.go.id/ispu).
+- Kategori ISPU dan anjuran kesehatan: Permen LHK Nomor 14 Tahun 2020.
 
-Ahmad Rafi Kannajmi. **[TANDAI: ISI]** email atau profil yang mau ditampilkan.
+Hak cipta atas dataset tetap dimiliki oleh masing-masing penyedia data.
