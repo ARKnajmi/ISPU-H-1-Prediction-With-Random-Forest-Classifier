@@ -145,7 +145,7 @@ Berisi semua halaman versi standar, **ditambah satu halaman: Prediksi data baru*
 
 **Cara memakai halaman Prediksi data baru**
 
-1. Siapkan **tiga berkas ISPU per jam** dari satu stasiun untuk tiga hari berurutan (d-1, d-2, d-3). Berkas diunduh dari website berikut :[Jakarta Rendah Emisi](https://rendahemisi.jakarta.go.id/ispu).
+1. Siapkan **tiga berkas ISPU per jam** dari satu stasiun untuk tiga hari berurutan (d-1, d-2, d-3). Berkas diunduh dari website berikut : [Jakarta Rendah Emisi](https://rendahemisi.jakarta.go.id/ispu).
 2. Nama berkas harus memuat kode stasiun (`DKI1` sampai `DKI5`) dan tanggal berformat `YYYY-MM-DD`, misalnya `ISPU-DKI1-BUNDARAN-HI-2026-12-16-....xls`. Stasiun dan tanggal dibaca dari nama berkas.
 3. Unggah ketiga berkas. Dashboard melakukan preprocessing sendiri, yaitu mengubah data per jam menjadi nilai harian, mengisi kekosongan kecil, lalu menyusun 24 fitur lag.
 4. Dashboard menampilkan kategori hari acuan, prediksi kategori hari berikutnya, probabilitas per kelas, perbandingan keluaran semua model termasuk persistence, serta tabel sub-indeks tiga hari terakhir (nilai yang kosong ditulis "tidak tercatat").
