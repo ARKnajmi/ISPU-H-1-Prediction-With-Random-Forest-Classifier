@@ -5,8 +5,6 @@ Repositori ini berisi kode skripsi **"Evaluasi Kinerja Random Forest Berbasis Gr
 - Penulis: Ahmad Rafi Kannajmi (NIM 333722031)
 - Program Studi Informatika, Fakultas Teknik, Universitas Sultan Ageng Tirtayasa
 
-> **[TANDAI: opsional]** Tempel badge atau tautan di sini kalau ada, misalnya tautan skripsi, tautan demo dashboard, atau lisensi.
-
 ---
 
 ## Latar Belakang Singkat
@@ -29,9 +27,7 @@ Yang diuji:
 - Pembagian kronologis: data latih 2021 sampai 2024 (4.579 baris), data uji Januari sampai November 2025 (1.511 baris, 1.498 baris dipakai untuk evaluasi bersama persistence).
 
 ## Alur Penelitian
-
-> **[TANDAI: TEMPEL GAMBAR]** Gambar 3.4 "Arsitektur Alur Data ke Model" (berkas `Gambar_3.4_Arsitektur_Alur_Data_ke_Model.png`).
-> Contoh sintaks: `![Arsitektur Alur Data ke Model](docs/gambar_3_4_arsitektur_model.png)`
+> <img width="500" height="600" alt="Gambar_3_4_Arsitektur_Alur_Data_ke_Model_revisi" src="https://github.com/user-attachments/assets/cfe4115f-9157-4fd1-862c-3cf78bd7027c" />
 
 Ringkasan skenario:
 
@@ -70,7 +66,7 @@ Temuan ini berlaku pada data, periode, fitur, dan konfigurasi pengujian yang dig
 ## Struktur Folder
 
 ```
-Skripsi/
+ISPU-H-1-Prediction-With-Random-Forest-Classifier/
 ├── Notebook/    # notebook 01 sampai 08 (dijalankan berurutan)
 ├── Data/        # data mentah, data bersih, dan hasil eksperimen (CSV, JSON)
 ├── Model/       # model terlatih (.joblib)
@@ -81,9 +77,6 @@ Skripsi/
     ├── requirements.txt
     └── .streamlit/config.toml
 ```
-
-> **[TANDAI: CEK]** Sesuaikan pohon folder di atas dengan isi repositori yang benar-benar di-push. Nama `appPlus.py` kutulis sesuai penyebutanmu, ganti kalau nama berkasnya berbeda.
-> **[TANDAI: KEPUTUSAN]** Putuskan apakah folder `Data/` dan `Model/` ikut di-push. Batas GitHub adalah 100 MB per berkas, dan berkas `.joblib` Random Forest bisa besar. Kalau tidak ikut, tulis di bawah cara membuatnya (jalankan notebook 01 sampai 07).
 
 ## Notebook
 
@@ -106,7 +99,7 @@ Urutan menjalankan: 01, 02, 03, 04, 05, 06a, 06b, 07, lalu 08.
 Disarankan Python 3.10 atau lebih baru.
 
 ```bash
-git clone <URL-REPOSITORI>
+git clone [<URL-REPOSITORI>](https://github.com/ARKnajmi/ISPU-H-1-Prediction-With-Random-Forest-Classifie)
 cd <NAMA-REPOSITORI>
 python -m venv .venv
 # Windows: .venv\Scripts\activate
